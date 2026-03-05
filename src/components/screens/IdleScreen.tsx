@@ -39,7 +39,7 @@ export default function IdleScreen() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, delay: 0.5, ease: [0.16, 1, 0.3, 1] }}
         >
-          <h1 className="font-display text-[180px] font-light text-white leading-none tracking-[-0.02em] select-none">
+          <h1 className="font-display font-light text-white leading-none tracking-[-0.02em] select-none" style={{ fontSize: 'clamp(72px, 22vw, 180px)' }}>
             SIRONA
           </h1>
           {/* Teal glow behind text */}

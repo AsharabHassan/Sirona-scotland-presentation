@@ -8,7 +8,12 @@
       "Bash(npm uninstall:*)",
       "Bash(npm test:*)",
       "Bash(npx tsc:*)",
-      "Bash(node:*)"
+      "Bash(node:*)",
+      "Bash(taskkill:*)",
+      "Bash(tasklist:*)",
+      "Bash(netstat:*)",
+      "Bash(xargs -I{} taskkill /PID {} /F)",
+      "WebSearch"
     ]
   }
 }

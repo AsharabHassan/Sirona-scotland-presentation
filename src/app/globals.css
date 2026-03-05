@@ -16,7 +16,6 @@ html, body {
   overflow: hidden;
   height: 100%;
   width: 100%;
-  cursor: none;
 }
 
 * {
@@ -83,8 +82,8 @@ body::before {
 }
 .corner-tl { top: 24px; left: 24px; border-top: 1px solid #00B4D8; border-left: 1px solid #00B4D8; }
 .corner-tr { top: 24px; right: 24px; border-top: 1px solid #00B4D8; border-right: 1px solid #00B4D8; }
-.corner-bl { bottom: 100px; left: 24px; border-bottom: 1px solid #00B4D8; border-left: 1px solid #00B4D8; }
-.corner-br { bottom: 100px; right: 24px; border-bottom: 1px solid #00B4D8; border-right: 1px solid #00B4D8; }
+.corner-bl { bottom: 88px; left: 24px; border-bottom: 1px solid #00B4D8; border-left: 1px solid #00B4D8; }
+.corner-br { bottom: 88px; right: 24px; border-bottom: 1px solid #00B4D8; border-right: 1px solid #00B4D8; }
 
 .font-display { font-family: 'Cormorant Garamond', serif; }
 .font-ui { font-family: 'DM Sans', sans-serif; }
