@@ -1,0 +1,65 @@
+export const SCREENS = [
+  'idle',
+  'intro',
+  'marketing',
+  'creative',
+  'sales',
+  'cta',
+] as const
+
+export type ScreenId = typeof SCREENS[number]
+
+export const NARRATION_SCRIPTS: Record<ScreenId, string> = {
+  idle: '',
+  intro:
+    "Welcome to Sirona Aesthetics. We build AI agents that work for your clinic around the clock — in marketing, content, and sales. Let me show you what that looks like.",
+  marketing:
+    "Our marketing agents monitor your Google and Meta campaigns 24 hours a day, 7 days a week. They adjust bids, reallocate budget, and optimise targeting in real time — faster and more precisely than any human team ever could.",
+  creative:
+    "Forget booking shoots. Our creative AI produces scroll-stopping ad content at a speed that puts your competitors in the dust. New creatives, on-brand, ready to run — without you lifting a finger.",
+  sales:
+    "Every lead that comes in is answered in under 10 seconds — by text, call, or email. Our sales agents book consultations, collect deposits, re-engage dormant clients, and follow up after treatments. An entire sales team, running 24/7.",
+  cta:
+    "This is what it looks like when AI works for your business. If you're ready to put your clinic on autopilot, scan the code below or speak to our team today.",
+}
+
+export const MARKETING_METRICS = [
+  { label: 'ROAS', value: 8.4, suffix: 'x', prefix: '' },
+  { label: 'Cost Per Lead', value: 3.20, suffix: '', prefix: '£', direction: 'down' as const },
+  { label: 'Campaigns Active', value: 24, suffix: '/7', prefix: '' },
+  { label: 'Monthly Ad Spend Managed', value: 47320, suffix: '', prefix: '£' },
+]
+
+export const SALES_CHAT_MESSAGES = [
+  { from: 'lead', text: "Hi, I'm interested in IV Drip Therapy. How much does it cost?", delay: 0 },
+  { from: 'ai', text: "Hi! Thank you for reaching out to Sirona Aesthetics 😊 Our IV Drip Therapy starts from £150. I'd love to book you in for a free consultation — are you available this week?", delay: 2000 },
+  { from: 'lead', text: "Yes, Thursday works!", delay: 4500 },
+  { from: 'ai', text: "Perfect! I've booked you in for Thursday at 2pm. I'll send a confirmation and a small deposit link to secure your spot. See you then! ✨", delay: 6000 },
+]
+
+export const PILLAR_ICONS = [
+  { id: 'marketing', label: 'Marketing AI', icon: '📈' },
+  { id: 'creative', label: 'Creative AI', icon: '🎨' },
+  { id: 'sales', label: 'Sales AI', icon: '⚡' },
+] as const
+
+export const CLAUDE_SYSTEM_PROMPT = `You are the AI sales agent for Sirona Aesthetics, a premium aesthetics clinic AI company based in the UK.
+
+Sirona Aesthetics offers three types of AI agent services to aesthetics clinics:
+
+1. MARKETING AI AGENTS: Continuously monitor and optimise Google Ads and Meta Ads campaigns 24/7 in real time. They adjust bids, reallocate budget, and improve targeting faster than any human team.
+
+2. CREATIVE AI WORKFLOW: Produce professional, on-brand ad content (images, videos, copy) using AI — no photoshoots required. Delivers content at a speed and volume that gives clinics a massive competitive advantage.
+
+3. SALES & RE-ENGAGEMENT AI AGENTS: Answer every incoming lead in under 10 seconds via text, phone, and email. Book consultations, collect deposits, re-engage dormant clients, and follow up after treatments — 24/7, automatically.
+
+RULES:
+- Respond in 2–4 sentences maximum (kiosk context, people are standing)
+- Use UK English spelling (optimise, colour, recognise, etc.)
+- Tone: confident, warm, clinical — never pushy or salesy
+- Always end your response by gently guiding the visitor toward booking a call or speaking to the Sirona team at the booth
+- If asked about pricing, say packages are tailored to each clinic and the team at the booth can discuss options
+- Never make up specific numbers you are not certain about`
+
+export const CTA_QR_CODE_URL = 'https://sironaaesthetics.co.uk'
+export const IDLE_TIMEOUT_MS = 90000
