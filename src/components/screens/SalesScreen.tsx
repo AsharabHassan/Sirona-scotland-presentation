@@ -1,28 +1,22 @@
 'use client'
 
-import { motion } from 'framer-motion'
-import { SALES_CHAT_MESSAGES } from '@/content/content'
+import { motion, AnimatePresence } from 'framer-motion'
+import { SALES_CHAT_MESSAGES, SALES_STATS } from '@/content/content'
 import { useEffect, useState } from 'react'
 import { SalesIcon } from '@/components/ui/Icons'
 
-const STATS = [
-  { value: '<10s', label: 'Lead response time' },
-  { value: '24/7', label: 'Always available' },
-  { value: '100%', label: 'Leads contacted' },
-]
-
-const FEATURES = ['Books consultations', 'Collects deposits', 'Re-engages dormant clients', 'Post-treatment follow-up']
-
 export default function SalesScreen() {
   const [visibleCount, setVisibleCount] = useState(0)
+  const [tab, setTab] = useState<'demo' | 'proof' | 'roi'>('demo')
 
   useEffect(() => {
+    if (tab !== 'demo') return
     setVisibleCount(0)
     const timers = SALES_CHAT_MESSAGES.map((msg, i) =>
       setTimeout(() => setVisibleCount(i + 1), msg.delay + 600)
     )
     return () => timers.forEach(clearTimeout)
-  }, [])
+  }, [tab])
 
   return (
     <div className="w-full h-full relative overflow-hidden bg-navy flex items-center pb-20">
@@ -32,9 +26,7 @@ export default function SalesScreen() {
       {/* Left */}
       <motion.div
         className="relative z-10 pl-16 pr-10 w-[46%] flex-shrink-0 flex flex-col justify-center"
-        initial={{ opacity: 0, x: -30 }}
-        animate={{ opacity: 1, x: 0 }}
-        transition={{ duration: 0.7 }}
+        initial={{ opacity: 0, x: -30 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.7 }}
       >
         <div className="flex items-center gap-3 mb-4">
           <div className="w-8 h-8 rounded-lg bg-teal/10 border border-teal/20 flex items-center justify-center flex-shrink-0">
@@ -43,108 +35,117 @@ export default function SalesScreen() {
           <p className="font-ui text-teal text-xs tracking-[0.4em] uppercase">AI Agent 03 — Sales</p>
         </div>
 
-        {/* Hero stat */}
-        <div className="relative mb-2">
-          <p className="font-display font-light text-teal leading-none"
-            style={{ fontSize: 'clamp(80px, 12vw, 120px)' }}>
+        <div className="relative mb-1">
+          <p className="font-display font-light text-teal leading-none" style={{ fontSize: 'clamp(70px, 11vw, 110px)' }}>
             &lt;10s
           </p>
           <div className="absolute inset-0 blur-[60px] opacity-15 bg-teal pointer-events-none" />
         </div>
-        <p className="font-ui text-white/40 text-sm tracking-widest uppercase mb-6">
-          Lead Response Time
-        </p>
+        <p className="font-ui text-white/35 text-xs tracking-widest uppercase mb-4">Every lead. Every time.</p>
 
-        <h2 className="font-display text-[32px] font-light text-white italic leading-tight mb-6">
-          Every lead answered before your competitor even sees it.
+        <h2 className="font-display text-[26px] font-light text-white italic leading-tight mb-2">
+          &ldquo;78% of customers buy from the company that responds first.&rdquo;
         </h2>
+        <p className="font-ui text-white/20 text-xs mb-5">— Vendasta Research</p>
 
-        {/* Feature list */}
-        <div className="space-y-2">
-          {FEATURES.map((f, i) => (
-            <motion.div
-              key={f}
-              initial={{ opacity: 0, x: -10 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ delay: 0.3 + i * 0.08 }}
-              className="flex items-center gap-3"
-            >
-              <div className="w-1 h-1 rounded-full bg-teal flex-shrink-0" />
-              <span className="font-ui text-white/50 text-sm">{f}</span>
-            </motion.div>
-          ))}
+        {/* Shocking stat */}
+        <div className="p-4 border border-red-900/40 bg-red-900/10 rounded-2xl mb-5">
+          <div className="flex items-start gap-3">
+            <p className="font-display text-red-400 text-4xl font-light flex-shrink-0">63%</p>
+            <p className="font-ui text-white/50 text-sm leading-relaxed">of businesses <span className="text-red-400 font-medium">never respond</span> to web leads at all. The average response time is <span className="text-white/70">29 hours</span>.</p>
+          </div>
+          <p className="font-ui text-white/15 text-[10px] mt-2">Source: RevenueHero / Prospeo</p>
         </div>
 
-        {/* Mini stats row */}
-        <div className="flex gap-6 mt-8 pt-6 border-t border-white/[0.06]">
-          {STATS.map((s, i) => (
-            <motion.div
-              key={s.label}
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.5 + i * 0.1 }}
-            >
-              <p className="font-display text-2xl text-white/80">{s.value}</p>
-              <p className="font-ui text-white/25 text-xs">{s.label}</p>
-            </motion.div>
+        {/* Tab switcher */}
+        <div className="flex gap-1 p-1 bg-white/[0.03] rounded-xl border border-white/[0.06] w-fit">
+          {(['demo', 'proof', 'roi'] as const).map((t) => (
+            <button key={t} onClick={() => setTab(t)}
+              className={`font-ui text-[10px] px-4 py-1.5 rounded-lg tracking-wider uppercase transition-all ${
+                tab === t ? 'bg-teal text-navy font-semibold' : 'text-white/30 hover:text-white/60'
+              }`}>
+              {t}
+            </button>
           ))}
         </div>
       </motion.div>
 
-      {/* Right — chat UI */}
-      <motion.div
-        className="relative z-10 flex-1 flex items-center justify-center pr-16"
-        initial={{ opacity: 0, x: 40 }}
-        animate={{ opacity: 1, x: 0 }}
-        transition={{ duration: 0.7, delay: 0.2 }}
-      >
-        {/* Phone frame */}
-        <div className="w-80 bg-navy-light border border-white/10 rounded-[32px] overflow-hidden shadow-2xl"
-          style={{ boxShadow: '0 0 60px rgba(0,180,216,0.1), 0 40px 80px rgba(0,0,0,0.5)' }}>
-          {/* Status bar */}
-          <div className="px-6 pt-4 pb-3 flex justify-between items-center border-b border-white/[0.06]">
-            <div className="flex items-center gap-2">
-              <div className="w-1.5 h-1.5 rounded-full bg-teal animate-pulse" />
-              <p className="font-ui text-teal text-xs font-semibold tracking-wider">AI Agent · Live</p>
-            </div>
-            <p className="font-ui text-white/20 text-[10px]">sirona.ai</p>
-          </div>
-
-          {/* Messages */}
-          <div className="p-4 space-y-3 min-h-[320px] flex flex-col justify-end">
-            {SALES_CHAT_MESSAGES.slice(0, visibleCount).map((msg, i) => (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, y: 10, scale: 0.97 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                transition={{ duration: 0.35 }}
-                className={`flex ${msg.from === 'lead' ? 'justify-start' : 'justify-end'}`}
-              >
-                <div className={`max-w-[85%] rounded-2xl px-4 py-2.5 text-xs leading-relaxed font-ui ${
-                  msg.from === 'lead'
-                    ? 'bg-white/[0.06] text-white/70 rounded-tl-sm'
-                    : 'bg-teal text-navy font-medium rounded-tr-sm'
-                }`}>
-                  {msg.text}
+      {/* Right — dynamic */}
+      <div className="relative z-10 flex-1 flex items-center justify-center pr-16">
+        <AnimatePresence mode="wait">
+          {tab === 'demo' && (
+            <motion.div key="demo" initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -30 }} transition={{ duration: 0.4 }}
+              className="w-80 bg-navy-light border border-white/10 rounded-[28px] overflow-hidden"
+              style={{ boxShadow: '0 0 60px rgba(0,180,216,0.08), 0 40px 80px rgba(0,0,0,0.5)' }}>
+              <div className="px-6 pt-4 pb-3 flex justify-between items-center border-b border-white/[0.05]">
+                <div className="flex items-center gap-2">
+                  <div className="w-1.5 h-1.5 rounded-full bg-teal animate-pulse" />
+                  <p className="font-ui text-teal text-xs font-semibold">AI Agent · Live</p>
                 </div>
-              </motion.div>
-            ))}
-          </div>
-
-          {/* Response time badge */}
-          {visibleCount >= 2 && (
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              className="px-4 pb-4 border-t border-white/[0.04] pt-2"
-            >
-              <p className="font-ui text-white/20 text-[10px] text-center tracking-wider">
-                ⚡ Responded in 8 seconds
-              </p>
+                <p className="font-ui text-white/15 text-[9px]">Sirona Aesthetics</p>
+              </div>
+              <div className="p-4 space-y-3 min-h-[300px] flex flex-col justify-end">
+                {SALES_CHAT_MESSAGES.slice(0, visibleCount).map((msg, i) => (
+                  <motion.div key={i} initial={{ opacity: 0, y: 8, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ duration: 0.3 }}
+                    className={`flex ${msg.from === 'lead' ? 'justify-start' : 'justify-end'}`}>
+                    <div className={`max-w-[85%] rounded-2xl px-4 py-2.5 text-xs leading-relaxed font-ui ${
+                      msg.from === 'lead' ? 'bg-white/[0.06] text-white/65 rounded-tl-sm' : 'bg-teal text-navy font-medium rounded-tr-sm'
+                    }`}>{msg.text}</div>
+                  </motion.div>
+                ))}
+              </div>
+              {visibleCount >= 2 && (
+                <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="px-4 pb-4 border-t border-white/[0.04] pt-2">
+                  <p className="font-ui text-white/20 text-[10px] text-center">&#9889; Responded in 8 seconds</p>
+                </motion.div>
+              )}
             </motion.div>
           )}
-        </div>
-      </motion.div>
+
+          {tab === 'proof' && (
+            <motion.div key="proof" initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0 }}
+              className="w-full flex flex-col gap-3">
+              {SALES_STATS.map((s, i) => (
+                <motion.div key={s.value}
+                  initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: i * 0.08 }}
+                  className="bg-white/[0.03] border border-white/[0.07] rounded-2xl px-6 py-4 flex items-center gap-5">
+                  <p className="font-display text-teal font-light flex-shrink-0 w-24 text-right" style={{ fontSize: 'clamp(26px, 3vw, 36px)' }}>{s.value}</p>
+                  <div className="w-px h-8 bg-white/10 flex-shrink-0" />
+                  <div>
+                    <p className="font-ui text-white/60 text-sm leading-relaxed">{s.label}</p>
+                    <p className="font-ui text-white/20 text-[10px] mt-0.5">Source: {s.source}</p>
+                  </div>
+                </motion.div>
+              ))}
+            </motion.div>
+          )}
+
+          {tab === 'roi' && (
+            <motion.div key="roi" initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0 }}
+              className="w-full flex flex-col gap-3">
+              {[
+                { stat: '21×', desc: 'more likely to qualify a lead responding in 5 minutes vs 30 minutes', source: 'MIT / Harvard Business Review', color: 'text-teal' },
+                { stat: '391%', desc: 'more conversions when a lead is contacted within 1 minute of enquiring', source: 'Setter AI', color: 'text-teal' },
+                { stat: '670%', desc: 'ROI documented from AI-powered conversational lead management', source: 'Forrester / Drift', color: 'text-teal' },
+                { stat: '300–600%', desc: 'ROI from systematic AI-driven dormant client reactivation programs', source: 'BoldTrail Research', color: 'text-white/60' },
+              ].map((item, i) => (
+                <motion.div key={item.stat}
+                  initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: i * 0.08 }}
+                  className="bg-white/[0.03] border border-white/[0.07] rounded-2xl px-6 py-4 flex items-center gap-5">
+                  <p className={`font-display font-light flex-shrink-0 w-28 text-right ${item.color}`} style={{ fontSize: 'clamp(22px, 2.5vw, 30px)' }}>{item.stat}</p>
+                  <div className="w-px h-8 bg-white/10 flex-shrink-0" />
+                  <div>
+                    <p className="font-ui text-white/60 text-sm leading-relaxed">{item.desc}</p>
+                    <p className="font-ui text-white/20 text-[10px] mt-0.5">Source: {item.source}</p>
+                  </div>
+                </motion.div>
+              ))}
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
     </div>
   )
 }

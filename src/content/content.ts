@@ -24,10 +24,10 @@ export const NARRATION_SCRIPTS: Record<ScreenId, string> = {
 }
 
 export const MARKETING_METRICS = [
-  { label: 'ROAS', value: 8.4, suffix: 'x', prefix: '' },
+  { label: 'Average ROAS', value: 8.4, suffix: '×', prefix: '' },
   { label: 'Cost Per Lead', value: 3.20, suffix: '', prefix: '£', direction: 'down' as const },
-  { label: 'Campaigns Active', value: 24, suffix: '/7', prefix: '' },
-  { label: 'Monthly Ad Spend Managed', value: 47320, suffix: '', prefix: '£' },
+  { label: 'Hours Saved / Week', value: 13, suffix: 'hrs', prefix: '' },
+  { label: 'Monthly Spend Managed', value: 47320, suffix: '', prefix: '£' },
 ]
 
 export const SALES_CHAT_MESSAGES = [
@@ -63,3 +63,38 @@ RULES:
 
 export const CTA_QR_CODE_URL = 'https://sironaaesthetics.co.uk'
 export const IDLE_TIMEOUT_MS = 90000
+
+export const MARKETING_STATS = [
+  { value: '21×', label: 'more likely to qualify a lead responding in 5 min vs 30 min', source: 'MIT / Harvard Business Review' },
+  { value: '45%', label: 'ROAS improvement with AI ad creative', source: 'Meta Case Study' },
+  { value: '22%', label: 'better ROAS with Meta Advantage+ AI campaigns', source: 'Meta Internal Data' },
+  { value: '13hrs', label: 'saved per week per marketer using AI tools', source: 'ActiveCampaign' },
+]
+
+export const CREATIVE_STATS = [
+  { value: '80%', label: 'reduction in video production time with AI', source: 'vidBoard.ai' },
+  { value: '90%', label: 'cost saving vs traditional agency production', source: 'Industry Research' },
+  { value: '79%', label: 'more ad spend going to AI-generated content', source: 'NetInfluencer' },
+  { value: '40%', label: 'growth in beauty video content views', source: 'Sprinklr 2025' },
+]
+
+export const SALES_STATS = [
+  { value: '63%', label: 'of businesses never respond to web leads at all', source: 'RevenueHero' },
+  { value: '78%', label: 'of customers buy from the company that responds first', source: 'Vendasta' },
+  { value: '391%', label: 'more conversions when responding within 1 minute', source: 'Setter AI' },
+  { value: '29hrs', label: 'average industry lead response time', source: 'Prospeo' },
+]
+
+export const UK_MARKET_STATS = {
+  marketValue: '£3.2B',
+  growth: '14.3%',
+  procedures: '+23%',
+  touchpoints: '11',
+}
+
+export const ROI_STATS = [
+  { value: '£3.70', label: 'returned for every £1 invested in AI', source: 'Multiple Studies' },
+  { value: '670%', label: 'ROI documented from AI lead management', source: 'Forrester / Drift' },
+  { value: '32%', label: 'reduction in operational costs with AI', source: 'Integranxt' },
+  { value: '91%', label: 'of AI-using businesses report revenue lift', source: 'Colorwhistle' },
+]
