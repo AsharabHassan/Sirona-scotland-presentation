@@ -13,7 +13,9 @@
       "Bash(tasklist:*)",
       "Bash(netstat:*)",
       "Bash(xargs -I{} taskkill /PID {} /F)",
-      "WebSearch"
+      "WebSearch",
+      "Bash(ls:*)",
+      "Bash(__NEW_LINE_15aeb5da3b2bd9b6__:*)"
     ]
   }
 }

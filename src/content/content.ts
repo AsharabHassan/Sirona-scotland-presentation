@@ -16,7 +16,7 @@ export const NARRATION_SCRIPTS: Record<ScreenId, string> = {
   marketing:
     "Our marketing agents monitor your Google and Meta campaigns 24 hours a day, 7 days a week. They adjust bids, reallocate budget, and optimise targeting in real time — faster and more precisely than any human team ever could. Tap Next to see our Creative AI.",
   creative:
-    "Forget booking shoots. Our creative AI produces scroll-stopping ad content at a speed that puts your competitors in the dust. New creatives, on-brand, ready to run — without you lifting a finger. Tap Next to discover our Sales AI.",
+    "What you're seeing right now are real campaigns produced by Sirona's Creative AI — Fotona faceflifts, laser hair removal, hydrafacials — generated in under five seconds, at £28 each. No photographers, no agencies, no delays. Tap Next to discover our Sales AI.",
   sales:
     "Every lead that comes in is answered in under 10 seconds — by text, call, or email. Our sales agents book consultations, collect deposits, re-engage dormant clients, and follow up after treatments. An entire sales team, running 24/7. Tap Next to see how to get started.",
   cta:
