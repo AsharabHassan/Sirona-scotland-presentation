@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useCallback } from 'react'
+import { useState, useCallback, useRef } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { SCREENS, ScreenId, NARRATION_SCRIPTS, IDLE_TIMEOUT_MS } from '@/content/content'
 import { useNarration } from '@/hooks/useNarration'
@@ -28,12 +28,14 @@ export default function KioskPage() {
   const [currentScreen, setCurrentScreen] = useState<ScreenId>('idle')
   const [isAskOpen, setIsAskOpen] = useState(false)
   const { speak, cancel } = useNarration()
+  const narrationTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
 
   const goToScreen = useCallback((screen: ScreenId) => {
     cancel()
+    if (narrationTimerRef.current) clearTimeout(narrationTimerRef.current)
     setCurrentScreen(screen)
     if (NARRATION_SCRIPTS[screen]) {
-      setTimeout(() => speak(NARRATION_SCRIPTS[screen]), 500)
+      narrationTimerRef.current = setTimeout(() => speak(NARRATION_SCRIPTS[screen]), 500)
     }
   }, [speak, cancel])
 
@@ -53,6 +55,7 @@ export default function KioskPage() {
 
   const resetToIdle = useCallback(() => {
     cancel()
+    if (narrationTimerRef.current) clearTimeout(narrationTimerRef.current)
     setCurrentScreen('idle')
     setIsAskOpen(false)
   }, [cancel])

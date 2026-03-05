@@ -21,16 +21,25 @@ export default function AskMeModal({ isOpen, onClose }: Props) {
     if (!question.trim()) return
     setLoading(true)
     setReply('')
-    const res = await fetch('/api/chat', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ message: question }),
-    })
-    const data = await res.json()
-    setReply(data.reply)
-    speak(data.reply)
-    setLoading(false)
-    setQuestion('')
+    try {
+      const res = await fetch('/api/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message: question }),
+      })
+      const data = await res.json()
+      if (res.ok && data.reply) {
+        setReply(data.reply)
+        speak(data.reply)
+      } else {
+        setReply(data.error ?? 'Something went wrong. Please speak to our team.')
+      }
+    } catch {
+      setReply('Unable to connect. Please speak to our team at the booth.')
+    } finally {
+      setLoading(false)
+      setQuestion('')
+    }
   }
 
   return (
