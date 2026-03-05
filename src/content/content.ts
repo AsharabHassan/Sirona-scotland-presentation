@@ -38,9 +38,9 @@ export const SALES_CHAT_MESSAGES = [
 ]
 
 export const PILLAR_ICONS = [
-  { id: 'marketing', label: 'Marketing AI', icon: '📈' },
-  { id: 'creative', label: 'Creative AI', icon: '🎨' },
-  { id: 'sales', label: 'Sales AI', icon: '⚡' },
+  { id: 'marketing', label: 'Marketing AI', icon: 'marketing' },
+  { id: 'creative', label: 'Creative AI', icon: 'creative' },
+  { id: 'sales', label: 'Sales AI', icon: 'sales' },
 ] as const
 
 export const CLAUDE_SYSTEM_PROMPT = `You are the AI sales agent for Sirona Aesthetics, a premium aesthetics clinic AI company based in the UK.

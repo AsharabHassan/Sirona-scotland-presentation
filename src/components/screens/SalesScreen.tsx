@@ -3,6 +3,7 @@
 import { motion } from 'framer-motion'
 import { SALES_CHAT_MESSAGES } from '@/content/content'
 import { useEffect, useState } from 'react'
+import { SalesIcon } from '@/components/ui/Icons'
 
 const STATS = [
   { value: '<10s', label: 'Lead response time' },
@@ -35,9 +36,12 @@ export default function SalesScreen() {
         animate={{ opacity: 1, x: 0 }}
         transition={{ duration: 0.7 }}
       >
-        <p className="font-ui text-teal text-xs tracking-[0.4em] uppercase mb-4">
-          AI Agent 03 — Sales
-        </p>
+        <div className="flex items-center gap-3 mb-4">
+          <div className="w-8 h-8 rounded-lg bg-teal/10 border border-teal/20 flex items-center justify-center flex-shrink-0">
+            <SalesIcon className="w-4 h-4 text-teal" />
+          </div>
+          <p className="font-ui text-teal text-xs tracking-[0.4em] uppercase">AI Agent 03 — Sales</p>
+        </div>
 
         {/* Hero stat */}
         <div className="relative mb-2">
