@@ -6,55 +6,75 @@ import { CTA_QR_CODE_URL } from '@/content/content'
 
 export default function CTAScreen() {
   return (
-    <div className="w-full h-full flex flex-col items-center justify-center pb-20 px-12">
-      <motion.div
-        initial={{ opacity: 0, y: -20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6 }}
-        className="text-center mb-12"
-      >
-        <p className="text-teal text-sm tracking-[0.4em] font-semibold mb-4 uppercase">
-          Ready to grow?
-        </p>
-        <h2 className="text-6xl font-black text-white leading-tight">
-          Put Your Clinic<br />
-          <span className="text-teal">on Autopilot.</span>
-        </h2>
-        <p className="text-white/50 text-xl mt-6 max-w-xl mx-auto leading-relaxed">
-          Scan the code below to learn more, or speak to our team right here at the booth today.
-        </p>
-      </motion.div>
+    <div className="w-full h-full relative overflow-hidden bg-navy flex items-center justify-center pb-20">
+      <div className="mesh-bg" />
+      <div className="corner-tl" /><div className="corner-tr" /><div className="corner-bl" /><div className="corner-br" />
 
-      <motion.div
-        initial={{ opacity: 0, scale: 0.8 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 0.5, delay: 0.3 }}
-        className="relative"
-      >
+      <div className="relative z-10 flex items-center gap-24">
+        {/* Left — headline */}
         <motion.div
-          className="absolute -inset-3 rounded-3xl"
-          animate={{
-            boxShadow: [
-              '0 0 30px #00B4D840',
-              '0 0 80px #00B4D870',
-              '0 0 30px #00B4D840',
-            ],
-          }}
-          transition={{ duration: 2.5, repeat: Infinity }}
-        />
-        <div className="bg-white p-6 rounded-3xl relative">
-          <QRCodeSVG value={CTA_QR_CODE_URL} size={180} />
-        </div>
-      </motion.div>
+          initial={{ opacity: 0, x: -40 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+          className="max-w-lg"
+        >
+          <p className="font-ui text-teal text-xs tracking-[0.5em] uppercase mb-6">
+            Begin Your Transformation
+          </p>
+          <h2 className="font-display font-light text-white leading-[0.9] tracking-tight"
+            style={{ fontSize: 'clamp(56px, 8vw, 88px)' }}>
+            Put Your Clinic<br />
+            <span className="italic text-teal">on Autopilot.</span>
+          </h2>
+          <p className="font-ui text-white/40 text-lg mt-6 leading-relaxed">
+            Scan to learn more, or speak to our team at the booth today.
+          </p>
 
-      <motion.p
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 0.7 }}
-        className="text-white/30 text-sm mt-6 tracking-wider"
-      >
-        sironaaesthetics.co.uk
-      </motion.p>
+          <div className="mt-10 space-y-3">
+            {[
+              '24/7 Marketing AI agents',
+              'AI-powered content creation',
+              'Instant lead response',
+            ].map((item, i) => (
+              <motion.div
+                key={item}
+                initial={{ opacity: 0, x: -10 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ delay: 0.4 + i * 0.1 }}
+                className="flex items-center gap-3"
+              >
+                <div className="w-px h-4 bg-teal/50" />
+                <span className="font-ui text-white/40 text-sm">{item}</span>
+              </motion.div>
+            ))}
+          </div>
+        </motion.div>
+
+        {/* Right — QR code */}
+        <motion.div
+          initial={{ opacity: 0, scale: 0.85 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.8, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
+          className="flex flex-col items-center gap-5 flex-shrink-0"
+        >
+          <motion.div
+            className="relative p-5 bg-white rounded-2xl"
+            animate={{
+              boxShadow: [
+                '0 0 30px rgba(0,180,216,0.2)',
+                '0 0 80px rgba(0,180,216,0.4)',
+                '0 0 30px rgba(0,180,216,0.2)',
+              ],
+            }}
+            transition={{ duration: 3, repeat: Infinity }}
+          >
+            <QRCodeSVG value={CTA_QR_CODE_URL} size={160} />
+          </motion.div>
+          <p className="font-ui text-white/20 text-xs tracking-[0.3em] uppercase">
+            sironaaesthetics.co.uk
+          </p>
+        </motion.div>
+      </div>
     </div>
   )
 }

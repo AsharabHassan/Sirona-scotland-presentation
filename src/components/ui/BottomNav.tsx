@@ -10,36 +10,39 @@ interface Props {
 }
 
 export default function BottomNav({ current, onNavigate, onNext, onBack }: Props) {
-  const pillars: ScreenId[] = ['marketing', 'creative', 'sales']
-
   return (
-    <nav className="absolute bottom-0 left-0 right-0 h-20 bg-navy-light flex items-center justify-between px-8 border-t border-white/10">
+    <nav className="absolute bottom-0 left-0 right-0 h-20 flex items-center justify-between px-10"
+      style={{ borderTop: '1px solid rgba(255,255,255,0.05)', background: 'rgba(26,31,60,0.8)', backdropFilter: 'blur(12px)' }}>
+
       <button
         onClick={onBack}
-        className="text-white/70 hover:text-white text-lg font-semibold transition-colors px-4 py-2"
+        className="font-ui text-white/30 hover:text-white text-sm tracking-widest uppercase transition-colors px-4 py-2"
       >
         ← Back
       </button>
 
-      <div className="flex items-center gap-6">
-        {PILLAR_ICONS.map((pillar) => (
-          <button
-            key={pillar.id}
-            aria-label={pillar.label}
-            onClick={() => onNavigate(pillar.id as ScreenId)}
-            className={`flex flex-col items-center gap-1 transition-all ${
-              current === pillar.id ? 'opacity-100 scale-110' : 'opacity-40 hover:opacity-70'
-            }`}
-          >
-            <span className="text-2xl">{pillar.icon}</span>
-            <span className="text-xs text-teal font-semibold">{pillar.label}</span>
-          </button>
-        ))}
+      <div className="flex items-center gap-8">
+        {PILLAR_ICONS.map((pillar) => {
+          const active = current === pillar.id
+          return (
+            <button
+              key={pillar.id}
+              aria-label={pillar.label}
+              onClick={() => onNavigate(pillar.id as ScreenId)}
+              className={`flex flex-col items-center gap-1.5 transition-all ${active ? 'opacity-100' : 'opacity-25 hover:opacity-50'}`}
+            >
+              <div className={`w-1.5 h-1.5 rounded-full transition-all ${active ? 'bg-teal shadow-[0_0_8px_#00B4D8]' : 'bg-white/30'}`} />
+              <span className={`font-ui text-[10px] tracking-widest uppercase transition-colors ${active ? 'text-teal' : 'text-white/30'}`}>
+                {pillar.label.replace(' AI', '')}
+              </span>
+            </button>
+          )
+        })}
       </div>
 
       <button
         onClick={onNext}
-        className="bg-teal text-navy font-bold px-6 py-2 rounded-full hover:bg-teal/90 transition-colors"
+        className="font-ui text-xs tracking-widest uppercase border border-teal/40 text-teal px-6 py-2.5 rounded-full hover:bg-teal hover:text-navy transition-all"
       >
         Next →
       </button>

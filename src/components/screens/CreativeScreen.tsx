@@ -2,55 +2,75 @@
 
 import { motion } from 'framer-motion'
 
-const MOCK_CREATIVES = [
-  { bg: 'from-teal/20 to-navy', label: 'IV Drip Campaign', tag: 'Video Ad', time: '2.3s' },
-  { bg: 'from-purple-900/40 to-navy', label: 'Skin Treatment', tag: 'Carousel Ad', time: '1.8s' },
-  { bg: 'from-teal/10 to-navy-light', label: 'PB Serum Launch', tag: 'Story Ad', time: '3.1s' },
-  { bg: 'from-blue-900/40 to-navy', label: 'Re-engagement', tag: 'Static Ad', time: '1.2s' },
-  { bg: 'from-teal/15 to-navy', label: 'Consultation Offer', tag: 'Video Ad', time: '2.7s' },
-  { bg: 'from-indigo-900/40 to-navy', label: 'Summer Campaign', tag: 'Reel Ad', time: '2.0s' },
+const CREATIVES = [
+  { label: 'IV Drip Campaign', tag: 'Video', time: '2.3s', size: 'tall', accent: 'from-teal/20' },
+  { label: 'Skin Treatment', tag: 'Carousel', time: '1.8s', size: 'normal', accent: 'from-purple-900/30' },
+  { label: 'PB Serum Launch', tag: 'Story', time: '3.1s', size: 'normal', accent: 'from-blue-900/30' },
+  { label: 'Re-engagement', tag: 'Static', time: '1.2s', size: 'normal', accent: 'from-teal/10' },
+  { label: 'Consultation Offer', tag: 'Video', time: '2.7s', size: 'tall', accent: 'from-indigo-900/30' },
+  { label: 'Summer Campaign', tag: 'Reel', time: '2.0s', size: 'normal', accent: 'from-teal/15' },
 ]
 
 export default function CreativeScreen() {
   return (
-    <div className="w-full h-full flex flex-col justify-center px-12 pb-20">
+    <div className="w-full h-full relative overflow-hidden bg-navy flex items-center pb-20">
+      <div className="mesh-bg" />
+      <div className="corner-tl" /><div className="corner-tr" /><div className="corner-bl" /><div className="corner-br" />
+
+      {/* Left — copy */}
       <motion.div
-        initial={{ opacity: 0, y: -20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5 }}
-        className="mb-8"
+        className="relative z-10 pl-16 w-[36%] flex-shrink-0 flex flex-col justify-center pr-8"
+        initial={{ opacity: 0, x: -30 }}
+        animate={{ opacity: 1, x: 0 }}
+        transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
       >
-        <p className="text-teal text-sm tracking-[0.4em] font-semibold mb-3 uppercase">
-          AI Agent 02
+        <p className="font-ui text-teal text-xs tracking-[0.4em] uppercase mb-4">
+          AI Agent 02 — Creative
         </p>
-        <h2 className="text-5xl font-black text-white leading-tight">
-          Scroll-Stopping Content.<br />
-          <span className="text-teal">Without the Shoot.</span>
+        <h2 className="font-display text-[52px] font-light text-white leading-tight">
+          Content at<br />
+          <span className="italic text-teal">Machine Speed</span>
         </h2>
-        <p className="text-white/50 text-xl mt-4 max-w-2xl leading-relaxed">
-          Our creative AI produces on-brand ad content at a volume and speed your competitors simply cannot match.
+        <p className="font-ui text-white/40 text-base mt-5 leading-relaxed max-w-xs">
+          On-brand ad creatives produced in seconds — no shoot required. Volume and quality that outpaces any agency.
         </p>
+
+        <div className="mt-8 flex flex-col gap-2">
+          {['Google Ads', 'Meta Ads', 'Instagram Reels', 'Story Ads'].map((ch, i) => (
+            <motion.div
+              key={ch}
+              initial={{ opacity: 0, x: -10 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ delay: 0.4 + i * 0.08 }}
+              className="flex items-center gap-2"
+            >
+              <div className="w-1 h-1 rounded-full bg-teal/50" />
+              <span className="font-ui text-white/35 text-sm">{ch}</span>
+            </motion.div>
+          ))}
+        </div>
       </motion.div>
 
-      <div className="grid grid-cols-3 gap-4 max-w-4xl">
-        {MOCK_CREATIVES.map((c, i) => (
+      {/* Right — creative grid */}
+      <div className="relative z-10 flex-1 pr-12 pl-6 grid grid-cols-3 grid-rows-2 gap-3 h-[calc(100%-120px)]">
+        {CREATIVES.map((c, i) => (
           <motion.div
             key={c.label}
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ delay: 0.1 + i * 0.1, duration: 0.4 }}
-            className={`bg-gradient-to-br ${c.bg} border border-teal/20 rounded-2xl p-5 flex flex-col gap-3`}
+            initial={{ opacity: 0, scale: 0.92, y: 20 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            transition={{ delay: 0.15 + i * 0.08, duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+            className={`bg-gradient-to-b ${c.accent} to-navy-light border border-white/[0.07] rounded-xl p-4 flex flex-col justify-between backdrop-blur-sm hover:border-teal/25 transition-all`}
           >
-            <div className="bg-white/5 rounded-xl h-24 flex items-center justify-center">
-              <span className="text-3xl">✨</span>
+            <div className="flex items-center justify-between mb-2">
+              <span className="font-ui text-teal text-[10px] font-semibold tracking-widest uppercase border border-teal/30 rounded-full px-2 py-0.5">
+                {c.tag}
+              </span>
+              <span className="font-ui text-white/20 text-[10px]">{c.time}</span>
             </div>
-            <div>
-              <p className="text-white font-semibold text-sm">{c.label}</p>
-              <div className="flex items-center justify-between mt-1">
-                <span className="text-teal text-xs font-bold">{c.tag}</span>
-                <span className="text-white/30 text-xs">{c.time} to generate</span>
-              </div>
+            <div className="flex-1 flex items-center justify-center opacity-20">
+              <div className="w-8 h-8 rounded-lg border border-white/30" />
             </div>
+            <p className="font-display text-white/70 text-sm font-light mt-2">{c.label}</p>
           </motion.div>
         ))}
       </div>

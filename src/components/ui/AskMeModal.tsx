@@ -43,14 +43,20 @@ export default function AskMeModal({ isOpen, onClose }: Props) {
   }
 
   return (
-    <div className="absolute inset-0 bg-navy/90 backdrop-blur-sm flex items-center justify-center z-50 p-8">
-      <div className="bg-navy-light border border-teal/30 rounded-2xl p-8 w-full max-w-2xl shadow-2xl">
-        <div className="flex justify-between items-center mb-6">
-          <h2 className="text-2xl font-bold text-teal">Ask me anything</h2>
+    <div className="absolute inset-0 z-50 flex items-center justify-center p-12"
+      style={{ background: 'rgba(26,31,60,0.92)', backdropFilter: 'blur(16px)' }}>
+      <div className="w-full max-w-2xl border border-white/[0.08] rounded-2xl p-10"
+        style={{ background: 'rgba(255,255,255,0.02)' }}>
+
+        <div className="flex justify-between items-start mb-8">
+          <div>
+            <p className="font-ui text-teal text-xs tracking-[0.4em] uppercase mb-2">Sirona AI</p>
+            <h2 className="font-display text-3xl font-light text-white">Ask me anything</h2>
+          </div>
           <button
             aria-label="Close"
             onClick={onClose}
-            className="text-white/50 hover:text-white text-3xl leading-none"
+            className="font-ui text-white/20 hover:text-white text-2xl transition-colors"
           >
             ×
           </button>
@@ -62,20 +68,21 @@ export default function AskMeModal({ isOpen, onClose }: Props) {
             value={question}
             onChange={(e) => setQuestion(e.target.value)}
             placeholder="Ask me anything about Sirona's AI agents..."
-            className="flex-1 bg-navy border border-white/20 rounded-xl px-4 py-3 text-white placeholder:text-white/30 outline-none focus:border-teal transition-colors"
+            className="flex-1 bg-white/[0.04] border border-white/10 rounded-xl px-5 py-3.5 text-white font-ui text-sm placeholder:text-white/20 outline-none focus:border-teal/40 transition-colors"
           />
           <button
             type="submit"
             disabled={loading}
-            className="bg-teal text-navy font-bold px-6 py-3 rounded-xl disabled:opacity-50 transition-opacity"
+            className="font-ui text-xs tracking-widest uppercase border border-teal/40 text-teal px-6 py-3 rounded-xl hover:bg-teal hover:text-navy disabled:opacity-40 transition-all"
           >
-            {loading ? '...' : 'Ask'}
+            {loading ? '···' : 'Ask'}
           </button>
         </form>
 
         {reply && (
-          <div className="bg-navy rounded-xl p-4 border border-teal/20">
-            <p className="text-white leading-relaxed">{reply}</p>
+          <div className="border border-white/[0.06] rounded-xl p-5"
+            style={{ background: 'rgba(255,255,255,0.02)' }}>
+            <p className="font-display text-white/80 text-lg font-light leading-relaxed">{reply}</p>
           </div>
         )}
       </div>

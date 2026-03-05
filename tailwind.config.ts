@@ -11,28 +11,42 @@ const config: Config = {
       colors: {
         navy: {
           DEFAULT: '#1A1F3C',
-          light: '#232847',
+          light: '#1E2442',
+          mid: '#232847',
         },
         teal: {
           DEFAULT: '#00B4D8',
-          glow: '#00B4D840',
+          dim: 'rgba(0,180,216,0.15)',
+          glow: 'rgba(0,180,216,0.4)',
         },
       },
       fontFamily: {
-        montserrat: ['Montserrat', 'sans-serif'],
+        display: ['Cormorant Garamond', 'serif'],
+        ui: ['DM Sans', 'sans-serif'],
+        montserrat: ['DM Sans', 'sans-serif'],
       },
       animation: {
         'pulse-glow': 'pulse-glow 3s ease-in-out infinite',
-        'fade-in': 'fade-in 0.6s ease-out',
+        'fade-up': 'fade-up 0.7s ease-out forwards',
+        'scan': 'scan 4s linear infinite',
+        'breathe': 'breathe 4s ease-in-out infinite',
       },
       keyframes: {
         'pulse-glow': {
-          '0%, 100%': { boxShadow: '0 0 20px #00B4D840' },
-          '50%': { boxShadow: '0 0 60px #00B4D880' },
+          '0%, 100%': { boxShadow: '0 0 20px rgba(0,180,216,0.2)' },
+          '50%': { boxShadow: '0 0 60px rgba(0,180,216,0.5)' },
         },
-        'fade-in': {
-          from: { opacity: '0', transform: 'translateY(10px)' },
+        'fade-up': {
+          from: { opacity: '0', transform: 'translateY(20px)' },
           to: { opacity: '1', transform: 'translateY(0)' },
+        },
+        'scan': {
+          '0%': { transform: 'translateY(-100%)' },
+          '100%': { transform: 'translateY(100vh)' },
+        },
+        'breathe': {
+          '0%, 100%': { opacity: '0.4' },
+          '50%': { opacity: '1' },
         },
       },
     },
