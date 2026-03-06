@@ -61,7 +61,7 @@ RULES:
 - If asked about pricing, say packages are tailored to each clinic and the team at the booth can discuss options
 - Never make up specific numbers you are not certain about`
 
-export const CTA_QR_CODE_URL = 'https://sironaaesthetics.co.uk'
+export const CTA_QR_CODE_URL = 'https://link.sironaaesthetics.co.uk/widget/bookings/free-20-mint-online-consultation'
 export const IDLE_TIMEOUT_MS = 90000
 
 export const MARKETING_STATS = [
