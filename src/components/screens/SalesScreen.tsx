@@ -23,7 +23,7 @@ export default function SalesScreen() {
       <div className="mesh-bg" />
       <div className="corner-tl" /><div className="corner-tr" /><div className="corner-bl" /><div className="corner-br" />
 
-      <div className="absolute inset-0 overflow-y-auto overscroll-none pb-20">
+      <div className="absolute inset-0 overflow-y-auto overscroll-none pb-24 md:pb-20">
         <div className="flex flex-col md:flex-row min-h-full items-start md:items-center">
 
           {/* Left */}
@@ -64,9 +64,8 @@ export default function SalesScreen() {
             <div className="flex gap-1 p-1 bg-white/[0.03] rounded-xl border border-white/[0.06] w-fit">
               {(['demo', 'proof', 'roi'] as const).map((t) => (
                 <button key={t} onClick={() => setTab(t)}
-                  className={`font-ui text-[10px] px-3 py-1.5 rounded-lg tracking-wider uppercase transition-all ${
-                    tab === t ? 'bg-teal text-navy font-semibold' : 'text-white/30 hover:text-white/60'
-                  }`}>
+                  className={`font-ui text-[10px] px-3 py-1.5 rounded-lg tracking-wider uppercase transition-all ${tab === t ? 'bg-teal text-navy font-semibold' : 'text-white/30 hover:text-white/60'
+                    }`}>
                   {t}
                 </button>
               ))}
@@ -91,9 +90,8 @@ export default function SalesScreen() {
                     {SALES_CHAT_MESSAGES.slice(0, visibleCount).map((msg, i) => (
                       <motion.div key={i} initial={{ opacity: 0, y: 8, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ duration: 0.3 }}
                         className={`flex ${msg.from === 'lead' ? 'justify-start' : 'justify-end'}`}>
-                        <div className={`max-w-[85%] rounded-2xl px-4 py-2.5 text-xs leading-relaxed font-ui ${
-                          msg.from === 'lead' ? 'bg-white/[0.06] text-white/65 rounded-tl-sm' : 'bg-teal text-navy font-medium rounded-tr-sm'
-                        }`}>{msg.text}</div>
+                        <div className={`max-w-[85%] rounded-2xl px-4 py-2.5 text-xs leading-relaxed font-ui ${msg.from === 'lead' ? 'bg-white/[0.06] text-white/65 rounded-tl-sm' : 'bg-teal text-navy font-medium rounded-tr-sm'
+                          }`}>{msg.text}</div>
                       </motion.div>
                     ))}
                   </div>

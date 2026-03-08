@@ -10,7 +10,7 @@ export default function CTAScreen() {
       <div className="mesh-bg" />
       <div className="corner-tl" /><div className="corner-tr" /><div className="corner-bl" /><div className="corner-br" />
 
-      <div className="absolute inset-0 overflow-y-auto overscroll-none pb-20">
+      <div className="absolute inset-0 overflow-y-auto overscroll-none pb-24 md:pb-20">
         <div className="flex flex-col md:flex-row min-h-full items-start md:items-center px-5 pt-8 pb-4 md:px-16 gap-8 md:gap-16">
 
           {/* Left */}
@@ -58,9 +58,17 @@ export default function CTAScreen() {
               <QRCodeSVG value={CTA_QR_CODE_URL} size={140} />
             </motion.div>
 
-            <div className="text-center">
+            <div className="text-center w-full">
               <p className="font-display text-white/60 text-lg">sironaaesthetics.co.uk</p>
-              <p className="font-ui text-white/20 text-xs mt-1 tracking-widest">Scan to book a free demo</p>
+              <p className="font-ui text-white/20 text-xs mt-1 tracking-widest mb-4">Scan or tap to book a free demo</p>
+              <a
+                href={CTA_QR_CODE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-block font-ui text-xs tracking-widest uppercase bg-teal text-navy px-6 py-3 rounded-full hover:brightness-110 active:scale-95 transition-all duration-200 font-semibold shadow-[0_0_15px_rgba(0,180,216,0.3)] hover:shadow-[0_0_25px_rgba(0,180,216,0.5)]"
+              >
+                Book Demo Now →
+              </a>
             </div>
 
             {/* Three pillars summary */}

@@ -116,7 +116,7 @@ function VideoCard({ src, className }: { src: string; className?: string }) {
 
   useEffect(() => {
     if (ref.current) {
-      ref.current.play().catch(() => {})
+      ref.current.play().catch(() => { })
     }
   }, [])
 
@@ -144,9 +144,8 @@ function CreativeCard({ c, index }: { c: typeof LIVE_CREATIVES[0]; index: number
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       onTouchStart={() => setHovered(p => !p)}
-      className={`relative rounded-xl overflow-hidden cursor-pointer border transition-all duration-300 group ${
-        hovered ? 'border-teal/50' : 'border-white/[0.08]'
-      } ${c.span}`}
+      className={`relative rounded-xl overflow-hidden cursor-pointer border transition-all duration-300 group ${hovered ? 'border-teal/50' : 'border-white/[0.08]'
+        } ${c.span}`}
       style={{ boxShadow: hovered ? '0 0 20px rgba(0,180,216,0.12)' : 'none' }}
     >
       {/* Media */}
@@ -231,7 +230,7 @@ export default function CreativeScreen() {
       <div className="mesh-bg" />
       <div className="corner-tl" /><div className="corner-tr" /><div className="corner-bl" /><div className="corner-br" />
 
-      <div className="absolute inset-0 overflow-y-auto overscroll-none pb-20">
+      <div className="absolute inset-0 overflow-y-auto overscroll-none pb-24 md:pb-20">
         <div className="flex flex-col md:flex-row min-h-full items-start md:items-center">
 
           {/* ─── Left panel ─── */}
@@ -292,9 +291,8 @@ export default function CreativeScreen() {
             <div className="flex gap-1 p-1 bg-white/[0.03] rounded-xl border border-white/[0.06] w-fit mt-5">
               {(['studio', 'cost', 'proof'] as const).map((t) => (
                 <button key={t} onClick={() => setTab(t)}
-                  className={`font-ui text-[10px] px-3 py-1.5 rounded-lg tracking-wider uppercase transition-all ${
-                    tab === t ? 'bg-teal text-navy font-semibold' : 'text-white/30 hover:text-white/50'
-                  }`}>
+                  className={`font-ui text-[10px] px-3 py-1.5 rounded-lg tracking-wider uppercase transition-all ${tab === t ? 'bg-teal text-navy font-semibold' : 'text-white/30 hover:text-white/50'
+                    }`}>
                   {t === 'studio' ? '⚡ Studio' : t}
                 </button>
               ))}

@@ -44,7 +44,7 @@ export default function IntroScreen() {
       <div className="corner-tl" /><div className="corner-tr" /><div className="corner-bl" /><div className="corner-br" />
 
       {/* Scrollable content wrapper */}
-      <div className="absolute inset-0 overflow-y-auto overscroll-none pb-20">
+      <div className="absolute inset-0 overflow-y-auto overscroll-none pb-24 md:pb-20">
         <div className="flex flex-col md:flex-row min-h-full items-start md:items-center">
 
           {/* Left panel */}
@@ -108,9 +108,8 @@ export default function IntroScreen() {
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ duration: 0.6, delay: 0.3 + i * 0.15 }}
                   onClick={() => setActive(isActive ? null : pillar.id)}
-                  className={`relative border rounded-2xl px-5 py-4 cursor-pointer transition-all duration-300 overflow-hidden ${
-                    isActive ? 'border-teal/40 bg-teal/[0.05]' : 'border-white/[0.07] bg-white/[0.02] hover:border-teal/20'
-                  }`}
+                  className={`relative border rounded-2xl px-5 py-4 cursor-pointer transition-all duration-300 overflow-hidden ${isActive ? 'border-teal/40 bg-teal/[0.05]' : 'border-white/[0.07] bg-white/[0.02] hover:border-teal/20'
+                    }`}
                 >
                   {isActive && (
                     <motion.div className="absolute inset-0 bg-gradient-to-r from-teal/5 to-transparent pointer-events-none"
@@ -118,14 +117,13 @@ export default function IntroScreen() {
                   )}
 
                   <div className="flex items-center gap-4 relative z-10">
-                    <div className={`w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 transition-all duration-300 ${
-                      isActive ? 'bg-teal/20 border border-teal/40' : 'bg-white/[0.04] border border-white/10'
-                    }`}>
+                    <div className={`w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 transition-all duration-300 ${isActive ? 'bg-teal/20 border border-teal/40' : 'bg-white/[0.04] border border-white/10'
+                      }`}>
                       <IconComponent className={`w-5 h-5 transition-colors ${isActive ? 'text-teal' : 'text-white/40'}`} />
                     </div>
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center gap-2 mb-0.5 flex-wrap">
-                        <span className={`font-ui text-xs font-semibold tracking-widest ${isActive ? 'text-teal' : 'text-teal/40'}`}>0{i+1}</span>
+                        <span className={`font-ui text-xs font-semibold tracking-widest ${isActive ? 'text-teal' : 'text-teal/40'}`}>0{i + 1}</span>
                         <h3 className={`font-display text-xl font-medium ${isActive ? 'text-white' : 'text-white/80'}`}>{pillar.label}</h3>
                         {isActive && (
                           <span className="ml-auto font-display text-teal text-lg font-light">{info.highlight}
@@ -140,7 +138,7 @@ export default function IntroScreen() {
                       transition={{ duration: 0.25 }}
                       className={`w-4 h-4 flex-shrink-0 ${isActive ? 'text-teal' : 'text-white/15'}`}
                     >
-                      <svg viewBox="0 0 16 16" fill="none"><path d="M8 2 L8 14M2 8 L14 8" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/></svg>
+                      <svg viewBox="0 0 16 16" fill="none"><path d="M8 2 L8 14M2 8 L14 8" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" /></svg>
                     </motion.div>
                   </div>
 

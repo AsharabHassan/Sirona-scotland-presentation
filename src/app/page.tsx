@@ -12,8 +12,7 @@ import CreativeScreen from '@/components/screens/CreativeScreen'
 import SalesScreen from '@/components/screens/SalesScreen'
 import CTAScreen from '@/components/screens/CTAScreen'
 import BottomNav from '@/components/ui/BottomNav'
-import AskMeButton from '@/components/ui/AskMeButton'
-import AskMeModal from '@/components/ui/AskMeModal'
+
 
 const SCREEN_COMPONENTS: Record<ScreenId, React.ComponentType> = {
   idle: IdleScreen,
@@ -26,7 +25,7 @@ const SCREEN_COMPONENTS: Record<ScreenId, React.ComponentType> = {
 
 export default function KioskPage() {
   const [currentScreen, setCurrentScreen] = useState<ScreenId>('idle')
-  const [isAskOpen, setIsAskOpen] = useState(false)
+
   const { speak, cancel } = useNarration()
   const narrationTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
 
@@ -57,7 +56,6 @@ export default function KioskPage() {
     cancel()
     if (narrationTimerRef.current) clearTimeout(narrationTimerRef.current)
     setCurrentScreen('idle')
-    setIsAskOpen(false)
   }, [cancel])
 
   useIdleReset({ timeoutMs: IDLE_TIMEOUT_MS, onReset: resetToIdle })
@@ -67,7 +65,7 @@ export default function KioskPage() {
 
   return (
     <main
-      className="relative w-screen h-screen bg-navy overflow-hidden"
+      className="relative w-screen h-[100dvh] bg-navy overflow-hidden"
       onClick={currentScreen === 'idle' ? handleTapIdle : undefined}
     >
       <AnimatePresence mode="wait">
@@ -84,21 +82,13 @@ export default function KioskPage() {
       </AnimatePresence>
 
       {showNav && (
-        <>
-          <BottomNav
-            current={currentScreen}
-            onNavigate={goToScreen}
-            onNext={goNext}
-            onBack={goBack}
-          />
-          <AskMeButton onClick={() => setIsAskOpen(true)} />
-        </>
+        <BottomNav
+          current={currentScreen}
+          onNavigate={goToScreen}
+          onNext={goNext}
+          onBack={goBack}
+        />
       )}
-
-      <AskMeModal
-        isOpen={isAskOpen}
-        onClose={() => setIsAskOpen(false)}
-      />
     </main>
   )
 }
